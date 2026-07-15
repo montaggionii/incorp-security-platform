@@ -1,0 +1,23 @@
+{
+  "name": "incorp-security-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma enterprise de capacitacion para monitoreo de seguridad privada INCORP.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/api & npm run dev -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:api:local": "npm run dev:local -w apps/api",
+    "dev:local": "npm run dev:local -w apps/api & npm run dev -w apps/web",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
+    "seed": "npm run seed -w apps/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

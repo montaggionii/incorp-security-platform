@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  --brand-navy: #09004f;
+  --brand-navy-2: #12006d;
+  --brand-gold: #d7b648;
+  --brand-gold-2: #f3d36b;
+  --brand-panel: #111521;
+  --brand-muted: #9ca3af;
+  background: #eef2f7;
+  color: #0b1220;
+}
+
+.dark {
+  color-scheme: dark;
+  background: #070817;
+  color: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(215, 182, 72, 0.75);
+  outline-offset: 2px;
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+}
+
+.heat-cell {
+  min-height: 30px;
+  border-radius: 6px;
+}
+
+.brand-orbit {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(215, 182, 72, 0.22), transparent 28%),
+    radial-gradient(circle at 78% 8%, rgba(56, 189, 248, 0.14), transparent 24%),
+    linear-gradient(135deg, #09004f 0%, #0b1020 52%, #111521 100%);
+}
+
+.security-grid {
+  background-image:
+    linear-gradient(rgba(215, 182, 72, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 182, 72, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.logo-shine {
+  box-shadow: 0 18px 60px rgba(9, 0, 79, 0.32), 0 0 0 1px rgba(215, 182, 72, 0.3);
+}
+
+.animate-enter {
+  animation: enter 160ms ease-out;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+.compact table td {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+}

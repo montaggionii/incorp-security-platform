@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: incorp-security-platform
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: API_PREFIX
+        value: api
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_EMAIL
+        value: anthony.montaggioni@incorp.local
+      - key: ADMIN_PASSWORD_HASH
+        value: $2a$12$TQE/FFK19mVS/b0UpiIWLuaOkM6oxsoqnWtvE.OWlMzET0s8Kmj6i
+      - key: DATABASE_URL
+        fromDatabase:
+          name: incorp-security-postgres
+          property: connectionString
+      - key: DATABASE_SSL
+        value: false
+      - key: DATABASE_SYNCHRONIZE
+        value: true
+      - key: FRONTEND_URL
+        value: https://incorp-security-platform.onrender.com
+
+databases:
+  - name: incorp-security-postgres
+    databaseName: incorp_security
+    user: incorp
+    plan: basic-256mb
